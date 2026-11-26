@@ -1,4 +1,4 @@
-# Commits
+# Git Commits
 
 ## Create commit
 

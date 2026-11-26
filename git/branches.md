@@ -1,4 +1,4 @@
-# Branches
+# Git Branches
 
 ## Common commands
 

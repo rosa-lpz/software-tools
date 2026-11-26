@@ -1,4 +1,4 @@
-# Authentication
+# Git Authentication
 
 We can interact with Git repositories using HTTPS or SSH.
 
