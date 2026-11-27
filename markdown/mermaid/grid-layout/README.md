@@ -1,0 +1,11 @@
+# Grid Layout
+
+```mermaid
+---
+config:
+  layout: grid
+---
+flowchart TB
+  A@{ row: 1, column: 1 } --> B@{ row: 1, column: 2 }
+  B --> C@{ row: 2, column: 2 }
+```
