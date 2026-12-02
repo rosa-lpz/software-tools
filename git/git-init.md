@@ -41,7 +41,31 @@ git config --global init.defaultBranch main
 
 
 
+# Adding remote repository
+
+To add a new remote, use the `git remote add` command on the terminal, in the directory your repository is stored at.
+
+The `git remote add` command takes two arguments:
+
+- A remote name, for example, `origin`
+- A remote URL, for example, `https://github.com/OWNER/REPOSITORY.git`
+
+For example:
+
+```bash
+$ git remote add origin https://github.com/OWNER/REPOSITORY.git
+# Set a new remote
+
+$ git remote -v
+# Verify new remote
+> origin  https://github.com/OWNER/REPOSITORY.git (fetch)
+> origin  https://github.com/OWNER/REPOSITORY.git (push)
+```
+
+https://docs.github.com/en/get-started/git-basics/managing-remote-repositories
+
 # References
 
 * https://git-scm.com/docs/git-init
 * https://git-scm.com/docs/git-init.html#_configuration
+* https://docs.github.com/en/get-started/git-basics/managing-remote-repositories
