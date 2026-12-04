@@ -1,6 +1,6 @@
 # Git Commits
 
-## Create commit
+## Create a commit
 
 ```bash
 # add file/folder
@@ -22,7 +22,8 @@ So if I want to roll back my top commit, can I just do:
 ### Reference
 
 * https://stackoverflow.com/questions/1611215/remove-a-git-commit-which-has-not-been-pushed
-* 
+
+  
 
 ## Commit History
 

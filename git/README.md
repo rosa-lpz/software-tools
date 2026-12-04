@@ -1,4 +1,12 @@
 # Git
+
+## [Creating Projects](01_creating-projects\)
+
+* [Git Init](01_creating-projects/git-init.md)
+* [Git Clone](01_creating-projects/git-clone.md)
+
+## Basic Snapshotting
+
 * [Commits](commits.md)
 * [Branches](branches.md)
 * [Authentication](authentication.md)
@@ -11,7 +19,7 @@ git status
 # Starting a project
 
 
-```cmd
+```bash
 git init                        # Initialize a new repo in the current folder
 git clone <repo-url>            # Clone an existing repo
 ```
