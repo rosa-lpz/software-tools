@@ -1,16 +1,22 @@
 # Git Add
 
-# Add / remove file or folder
+### Add a specific file
+
+Snapshots the file in preparation for versioning
 
 ```bash
-# add file/folder
-git add <file_name> or <folder> 
-
-# remove file/folder
-git rm <file_name> or <folder>
-
-# remove recursivly with -r
-git rm r- <folder> 
+git add <filename>  or <folder> 
 ```
 
-# 
+### Add all changes to files
+
+```bash
+git add -A #or
+git add .
+```
+
+## 
+
+# References
+
+* https://git-scm.com/docs/git-add
