@@ -7,9 +7,14 @@
 
 ## Basic Snapshotting
 
-* [Commits](commits.md)
-* [Branches](branches.md)
+* [Commits](02_basic-snapshotting/commits.md)
 * [Authentication](authentication.md)
+
+## Branching and Merging
+
+* [Branches](03_branching-and-merging/branches.md)
+
+
 
 # Status
 
