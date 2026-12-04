@@ -16,13 +16,9 @@
 ```bash
 git status
 ```
-# Starting a project
 
 
-```bash
-git init                        # Initialize a new repo in the current folder
-git clone <repo-url>            # Clone an existing repo
-```
+
 
 
 # Git Log
@@ -32,25 +28,7 @@ git log
 git log --no-merges # See commits that haven't been merged
 ```
 
-# Add / remove file or folder
 
-```bash
-# add file/folder
-git add <file_name> or <folder> 
-
-# remove file/folder
-git rm <file_name> or <folder>
-
-# remove recursivly with -r
-git rm r- <folder> 
-```
-# Restore
-
-```bash
-# to discard changes in working directory / unstage
-git restore <file>
-git restore --staged <file>
-```
 
 
 
