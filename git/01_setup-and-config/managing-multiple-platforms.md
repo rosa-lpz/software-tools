@@ -140,7 +140,7 @@ git push bitbucket main
 git config --global alias.pushall'!git push github main && git push gitlab main'
 ```
 
-## Important: Protect your repositories
+### Important: Protect your repositories
 
 | Setting          | GitHub    | GitLab    | BitBucket |
 | ---------------- | --------- | --------- | --------- |
@@ -212,3 +212,11 @@ This only works if your local branch has no commits that aren't already on the r
 
 * Medium
   * [Managing Multiple Git Platforms Like a Pro: Automating Pushes to GitHub and Bitbucket](https://medium.com/@Mimma/managing-multiple-git-platforms-like-a-pro-automating-pushes-to-github-and-bitbucket-c98b059d865d)
+ 
+* Git Documentation
+  * https://git-scm.com/docs/git-rebase
+  * https://git-scm.com/docs/git-push
+ 
+* Videos
+  * [Merge conflicts]: (https://youtu.be/DloR0BOGNU0)
+  * [Git Rebase Interactive :: A Practical Example](https://youtu.be/tukOm3Afd8s)
