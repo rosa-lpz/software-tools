@@ -44,6 +44,12 @@ git push gitlab main
 git push bitbucket main
 ```
 
+### Change branches
+
+```bash
+git checkout github/main
+git checkout gitlab/main
+```
 
 
 ## Configure multiple Git remotes Option 2
@@ -154,6 +160,21 @@ hint: preference for all repositories. You can also pass --rebase, --no-rebase,
 hint: or --ff-only on the command line to override the configured default per
 hint: invocation.
 ```
+Option 1. Rebase (recommended for a clean history)
+```bash
+git pull --rebase
+```
+This replays your local commits on top of the remote branch.
+Option 2. Merge (preserves both histories)
+```bash
+git pull --no-rebase
+```
+This combines the branches and may create a merge commit.
+Option 3. Fast-forward only
+```bash
+git pull --ff-only
+```
+This only works if your local branch has no commits that aren't already on the remote.
 
 # References
 
