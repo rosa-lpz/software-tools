@@ -137,7 +137,7 @@ git push bitbucket main
 
 ### Workflow - simplify with one command
 ```bash
-git config --global alias.pushall'!git push github main && git push gitlab main'
+git config --global alias.pushall '!git push github main && git push gitlab main'
 ```
 
 ### Important: Protect your repositories
@@ -220,7 +220,15 @@ main
 
 Recommendation: Use `test` for ongoing work and `main` as your stable branch. Regularly merge or rebase `github/main` into `test` to keep it updated.
 
+#### Set local branches (test) to track main repository
+```bash
+git branch --set-upstream-to=github/test test
+```
 
+### Workflow - simplify with one command
+```bash
+git config --global alias.pushalltest '!git push github test && git push gitlab test'
+```
 
 ## Errors
 ### You have divergent branches and need to specify how to reconcile them.
