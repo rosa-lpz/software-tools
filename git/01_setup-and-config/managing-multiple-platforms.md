@@ -1,7 +1,8 @@
 # Managing Multiple Git Platforms
+* [Configure multiple Git remotes - Option 1](#configure-multiple-git-remotes-option-1)
+* [Configure multiple Git remotes - Option 2](#configure-multiple-git-remotes-option-2)
 
-
-## Configure multiple Git remotes - Option 1
+## Configure multiple Git remotes Option 1
 
 ### Clone Github repository
 
@@ -45,7 +46,7 @@ git push bitbucket main
 
 
 
-## Configure multiple Git remotes - Option 2
+## Configure multiple Git remotes Option 2
 
 ### Create a new project
 
@@ -87,6 +88,20 @@ git push github main
 git push gitlab main
 git push bitbucket main
 ```
+### Pull content
+
+```bash
+git pull github main
+git push gitlab main
+git push bitbucket main
+```
+
+### Pull other branches
+
+```bash
+git pull github test
+```
+
 
 
 # References
