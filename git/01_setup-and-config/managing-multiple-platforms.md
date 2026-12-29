@@ -81,19 +81,14 @@ git remote add bitbucket https://bitbucket.org/user/project.git
 ```bash
 git remote -v
 ```
-### We can now push to each platform independently:
 
-```bash
-git push github main
-git push gitlab main
-git push bitbucket main
-```
 ### Pull content 
+If there is content in the principal repository, pull it and then push it to the secondary repository.
 #### main branch
 ```bash
 git pull github main
-git push gitlab main
-git push bitbucket main
+git pull gitlab main
+git pull bitbucket main
 ```
 
 ####  Other branches
@@ -108,6 +103,40 @@ git fetch github
 git fetch gitlab
 git fetch bitbucket
 ```
+
+### Push to each platform independently
+
+```bash
+git push github main
+git push gitlab main
+git push bitbucket main
+```
+
+### For secondary repositories - set local branches to track them
+git switch --track gitlab/test 
+
+* fatal: a branch named 'test' already exists
+
+
+This error means you already have a local branch named `test`. Git cannot create another local branch with the same name.
+
+#### Switch to existing `test` and change its upstream
+
+If you want your local `test` branch to track GitLab's `test` branch:
+
+```bash
+git switch test
+
+git branch --set-upstream-to=gitlab/test test
+```
+
+Verify:
+
+```bash
+git branch -vv
+```
+
+
 
 ## Errors
 ### You have divergent branches and need to specify how to reconcile them.
