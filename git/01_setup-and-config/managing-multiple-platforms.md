@@ -1,6 +1,7 @@
 # Managing Multiple Git Platforms
 * [Configure multiple Git remotes - Option 1](#configure-multiple-git-remotes-option-1)
 * [Configure multiple Git remotes - Option 2](#configure-multiple-git-remotes-option-2)
+* [Errors](#errors)
 
 ## Configure multiple Git remotes Option 1
 
@@ -263,6 +264,104 @@ This combines the branches and may create a merge commit.
 git pull --ff-only
 ```
 This only works if your local branch has no commits that aren't already on the remote.
+
+### Failed to push some refs - remote rejected
+```bash
+error: failed to push some refs to 'https://gitlab.com/user/repository-name.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+```
+This error means your local main branch and GitLab's main branch have different histories. GitLab contains commits that your local branch doesn't have, so Git refuses to overwrite them.
+
+Since you're using GitHub as your primary repository and GitLab as a mirror, the best solution depends on whether GitLab has independent changes.
+This error means your local `main` branch and GitLab's `main` branch have different histories. GitLab contains commits that your local branch doesn't have, so Git refuses to overwrite them.
+
+Since you're using GitHub as your primary repository and GitLab as a mirror, the best solution depends on whether GitLab has independent changes.
+
+#### First, inspect the differences
+
+Run:
+
+```bash
+git fetch github
+git fetch gitlab
+
+git log --oneline --graph --decorate --all -15
+```
+
+Check which commits exist only on GitLab:
+
+
+
+```bash
+git log github/main..gitlab/main --oneline
+```
+
+And which commits exist only on GitHub:
+
+
+
+```bash
+git log gitlab/main..github/main --oneline
+```
+
+#### If GitLab is only a mirror (recommended solution)
+
+If GitHub is your source of truth and you don't need the independent GitLab commits, synchronize GitLab with GitHub by replacing its `main` history.
+
+First, create a local backup of GitLab's current branch:
+
+```bash
+git branch backup/gitlab-main gitlab/main
+```
+
+Then synchronize:
+
+```bash
+git push --force-with-lease gitlab main:main
+```
+
+Result GitLab's `main` will match your local `main`, including the commit you already pushed to GitHub.
+
+Warning: This rewrites GitLab's `main` history. The backup branch preserves the previous GitLab history locally.
+
+#### Your future workflow
+
+Once synchronized, use this workflow:
+
+```bash
+git add .
+git commit -m "Update project"
+
+# Primary repository
+git push github main
+
+# Mirror repository
+git push gitlab main
+```
+
+You shouldn't need force pushing again unless GitLab receives independent commits or changes.
+
+#### Optional: Make synchronization automatic
+
+You can configure a Git alias:
+
+```bash
+git config --global alias.pushall '!git push github main && git push gitlab main'
+```
+
+Then:
+
+```bash
+git add .
+git commit -m "Update project"
+git pushall
+```
+
+Recommendation: Since GitHub is the primary repository, don't pull GitLab changes into your local `main` automatically. First establish GitHub as the source of truth, synchronize GitLab once, and then use the normal push workflow.
+
+If the GitLab-only commits contain work you need, don't force push yet. Inspect them before deciding how to integrate them.
 
 # References
 
