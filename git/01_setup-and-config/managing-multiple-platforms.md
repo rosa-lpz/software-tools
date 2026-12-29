@@ -118,13 +118,43 @@ git push gitlab main
 git push bitbucket main
 ```
 
-### For secondary repositories - set local branches to track them
-git switch --track gitlab/test 
+### Set local branches (main, test) to track main repository
+```bash
+git branch --set-upstream-to=github/main main
+```
+### Workflow
+```bash
+git add .
+git commit -m "Update project"
 
-* fatal: a branch named 'test' already exists
+# Push to primary
+git push github main
 
+# Synchronize mirrors
+git push gitlab main
+git push bitbucket main
+```
 
-This error means you already have a local branch named `test`. Git cannot create another local branch with the same name.
+### Workflow - simplify with one command
+```bash
+git config --global alias.pushall'!git push github main && git push gitlab main'
+```
+
+## Important: Protect your repositories
+
+| Setting          | GitHub    | GitLab    | BitBucket |
+| ---------------- | --------- | --------- | --------- |
+| Main branch      | Protected | Protected | Protected |
+| Direct web edits | Avoid     | Avoid     | Avoid     |
+| Development      | Yes       | No        | No        |
+| Source of truth  | Yes       | No        | No        |
+| Synchronization  | Push      | Push      | Push      |
+
+One important detail: Don't use `git push --mirror` for this workflow unless you explicitly want to synchronize all refs and delete remote refs that don't exist locally. For a normal project mirror, pushing `main` is safer.
+
+My recommendation is to maintain this simple rule:
+
+Develop locally → Push to GitHub → Push to GitLab.
 
 #### Switch to existing `test` and change its upstream
 
@@ -160,17 +190,19 @@ hint: preference for all repositories. You can also pass --rebase, --no-rebase,
 hint: or --ff-only on the command line to override the configured default per
 hint: invocation.
 ```
-Option 1. Rebase (recommended for a clean history)
+#### Option 1. Rebase (recommended for a clean history)
 ```bash
 git pull --rebase
 ```
 This replays your local commits on top of the remote branch.
-Option 2. Merge (preserves both histories)
+
+#### Option 2. Merge (preserves both histories)
 ```bash
 git pull --no-rebase
 ```
 This combines the branches and may create a merge commit.
-Option 3. Fast-forward only
+
+#### Option 3. Fast-forward only
 ```bash
 git pull --ff-only
 ```
