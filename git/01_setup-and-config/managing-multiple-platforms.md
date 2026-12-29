@@ -156,21 +156,69 @@ My recommendation is to maintain this simple rule:
 
 Develop locally → Push to GitHub → Push to GitLab.
 
-#### Switch to existing `test` and change its upstream
+### Working with `test` branch  
 
-If you want your local `test` branch to track GitLab's `test` branch:
+To create a new branch based on `main` that tracks its changes, use:
+
+#### Update your local main
+
+```bash
+git switch main
+git pull github main
+```
+
+#### Create the new branch
+
+For example, create a branch named `development`:
+
+```bash
+git switch -c test
+```
+
+#### Push it to GitHub and configure tracking
+
+```bash
+git push -u github test
+```
+
+#### Push the same branch to GitLab
+
+```bash
+git push -u gitlab test
+```
+
+#### Important: How tracking works
+
+Your new `development` branch starts from `main`, but it does not automatically track future changes in `main`.
+
+To incorporate future changes from `main`:
 
 ```bash
 git switch test
-
-git branch --set-upstream-to=gitlab/test test
+git fetch github
+git merge github/main
 ```
 
-Verify:
+Or, if you prefer a linear history:
 
 ```bash
-git branch -vv
+git rebase github/main
 ```
+
+#### Your branch structure
+
+```text
+main
+  |
+  ├── commit A
+  ├── commit B
+  |
+  └── test
+        ├── commit C
+        └── commit D
+```
+
+Recommendation: Use `test` for ongoing work and `main` as your stable branch. Regularly merge or rebase `github/main` into `test` to keep it updated.
 
 
 
