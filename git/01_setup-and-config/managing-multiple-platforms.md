@@ -123,12 +123,11 @@ git push gitlab main
 git push bitbucket main
 ```
 
-### Set local branches (main, test) to track main repository
+### Set local branches (main) to track main/primary repository
 ```bash
 git branch --set-upstream-to=github/main main
 ```
 Verify:
-
 ```bash
 git branch -vv
 ```
@@ -139,6 +138,11 @@ Expected:
 * test abc2342 [gitlab/test] Latest changes
 ```
 
+### Synchronize with main/primary repository
+In this case "GitHub" is the main repository and Gitlab the secondaru
+```bash
+git push --force-with-lease gitlab main:main
+```
 ### Workflow
 ```bash
 git add .
