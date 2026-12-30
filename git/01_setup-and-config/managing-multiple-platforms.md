@@ -110,7 +110,10 @@ git fetch github
 git fetch gitlab
 git fetch bitbucket
 ```
-
+#### List remote branches
+```bash
+git branch -r
+```
 ### Push to each platform independently
 
 ```bash
@@ -123,6 +126,18 @@ git push bitbucket main
 ```bash
 git branch --set-upstream-to=github/main main
 ```
+Verify:
+
+```bash
+git branch -vv
+```
+
+Expected:
+
+```text
+* test abc2342 [gitlab/test] Latest changes
+```
+
 ### Workflow
 ```bash
 git add .
