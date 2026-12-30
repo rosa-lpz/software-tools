@@ -2,6 +2,7 @@
 * [Configure multiple Git remotes - Option 1](#configure-multiple-git-remotes-option-1)
 * [Configure multiple Git remotes - Option 2](#configure-multiple-git-remotes-option-2)
 * [Errors](#errors)
+  * [Pre-receive hook declined - remote rejected](#pre-receive-hook-declined)
 
 ## Configure multiple Git remotes Option 1
 
@@ -247,6 +248,26 @@ git config --global alias.pushalltest '!git push github test && git push gitlab 
 ```
 
 ## Errors
+### Pre-receive hook declined 
+```bash
+! [remote rejected] main -> main (pre-receive hook declined)
+```
+#### Common causes
+* Protected branch: GitLab prevents force pushes to main.
+* Push rules: A commit violates a configured rule.
+* Commit signing: GitLab requires signed commits.
+* File restrictions: A file exceeds the allowed size or violates repository policies.
+* Server-side hooks: A custom GitLab hook rejects the update.
+
+#### Check branch protection
+
+In GitLab:
+* Open your project.
+* Go to Settings → Repository.
+* Find Branch rules.
+* Check the main branch.
+* Check whether force pushes are allowed.
+* 
 ### You have divergent branches and need to specify how to reconcile them.
 ```bash
 hint: You have divergent branches and need to specify how to reconcile them.
