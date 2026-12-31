@@ -135,11 +135,11 @@ git branch -vv
 Expected:
 
 ```text
-* test abc2342 [gitlab/test] Latest changes
+* main abc2342 [github/main Latest changes
 ```
 
 ### Synchronize with main/primary repository
-In this case "GitHub" is the main repository and Gitlab the secondaru
+In this case "GitHub" is the main repository and Gitlab the secondary
 ```bash
 git push --force-with-lease gitlab main:main
 ```
@@ -193,7 +193,7 @@ git pull github main
 
 #### Create the new branch
 
-For example, create a branch named `development`:
+For example, create a branch named `test`:
 
 ```bash
 git switch -c test
@@ -213,7 +213,7 @@ git push -u gitlab test
 
 #### Important: How tracking works
 
-Your new `development` branch starts from `main`, but it does not automatically track future changes in `main`.
+Your new `test` branch starts from `main`, but it does not automatically track future changes in `main`.
 
 To incorporate future changes from `main`:
 
