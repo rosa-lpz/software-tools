@@ -160,7 +160,10 @@ git push bitbucket main
 ```bash
 git config --global alias.pushall '!git push github main && git push gitlab main'
 ```
-
+Then we can run one command to push changes to the primary repository and the mirrors
+```bash
+git pushall
+```
 ### Important: Protect your repositories
 
 | Setting          | GitHub    | GitLab    | BitBucket |
